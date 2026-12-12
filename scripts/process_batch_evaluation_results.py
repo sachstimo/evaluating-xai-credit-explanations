@@ -319,6 +319,8 @@ def main():
     parser.add_argument("--predictions", help="Path to predictions JSON file",
                        default="output/predictions/prediction_results_sampled.json")
     parser.add_argument("--limit", type=int, help="Limit number of explanations to process")
+    parser.add_argument("--out", help="Output JSON path (default: output/evaluations/evaluations.json, which holds the thesis results)",
+                       default="output/evaluations/evaluations.json")
     parser.add_argument("--dynamo", action="store_true", help="Enable DynamoDB upload (disabled by default for thesis documentation)")
     args = parser.parse_args()
     
@@ -416,7 +418,7 @@ def main():
         "explanations": processed_explanations
     }
     
-    evaluations_file = project_root / "output" / "evaluations" / "evaluations.json"
+    evaluations_file = project_root / args.out
     evaluations_file.parent.mkdir(parents=True, exist_ok=True)
     
     with open(evaluations_file, 'w') as f:
