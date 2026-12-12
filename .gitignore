@@ -99,3 +99,6 @@ Thumbs.db
 # *.parquet
 # *.h5
 # *.hdf5
+
+# Judge batch inputs and outputs (contain co-author research data)
+output/judge_batch/
